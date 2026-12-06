@@ -195,12 +195,12 @@ body {
   }
 }
 
-/* Touch: autoscroll */
+/* Touch: autoscroll. Gallery windows (.wt-still) stay put: a grid of moving previews is too busy. */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-  .wt-view:not(:has(img:not([data-ready]))) :is(.wt-pin, .wt-scroll, .wt-thumb) {
+  .wt-view:not(.wt-still):not(:has(img:not([data-ready]))) :is(.wt-pin, .wt-scroll, .wt-thumb) {
     animation: wt-autoscroll var(--wt-leg, 14s) ease-in-out infinite alternate;
   }
-  .wt-view:not(:has(img:not([data-ready]))) .wt-thumb {
+  .wt-view:not(.wt-still):not(:has(img:not([data-ready]))) .wt-thumb {
     opacity: 0.45;
   }
 }

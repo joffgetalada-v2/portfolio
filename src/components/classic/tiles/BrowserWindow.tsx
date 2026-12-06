@@ -6,6 +6,7 @@ export function BrowserWindow({
   leg = "14s",
   page = "#ffffff",
   compact = false,
+  still = false,
   thumbInset = "3px",
   className,
   style,
@@ -18,6 +19,8 @@ export function BrowserWindow({
   /** Background shown while the content loads. */
   page?: string;
   compact?: boolean;
+  /** No autoscroll on touch screens, for windows shown many at a time. Hover still scrolls. */
+  still?: boolean;
   /** Thumb offset from the right edge, larger when the window overhangs the tile. */
   thumbInset?: string;
   className?: string;
@@ -67,7 +70,7 @@ export function BrowserWindow({
           See .wt-pin in globals.css for the scroll math. */}
       <div
         style={{ "--wt-leg": leg, backgroundColor: page } as CSSProperties}
-        className="wt-view relative min-h-0 flex-1 overflow-hidden [container-type:inline-size]"
+        className={`wt-view relative min-h-0 flex-1 overflow-hidden [container-type:inline-size]${still ? " wt-still" : ""}`}
       >
         <div className="wt-pin absolute inset-x-0 top-0 will-change-transform" style={{ height: "calc(100% - var(--wt-crop, 0px))" }}>
           <div className="wt-scroll will-change-transform">{children}</div>

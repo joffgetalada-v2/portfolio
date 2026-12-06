@@ -1,6 +1,6 @@
 import { shot, workById, type SiteShot } from "./profile";
 
-// Project cards on the classic page. Fill unknowns (null) only with confirmed facts.
+// Project cards and site galleries on the classic page. Fill unknowns (null) only with confirmed facts.
 
 export type Category = "shopify" | "wordpress" | "react";
 
@@ -115,7 +115,7 @@ export const projects: Project[] = [
     value: "Campaign pages moved into Shopify from a separate Framer site, and reusable sections let new landing pages go up faster.",
     result: null, // TODO
     link: "https://atomicgolf.com",
-    screenshots: [shot("atomic", "atomicgolf.com")],
+    screenshots: [shot("atomicgolf", "atomicgolf.com")],
     palette: { bg: "#f2f0ea", ink: "#111111", accent: "#ff4f1f" },
   },
   {
@@ -345,7 +345,382 @@ export const projects: Project[] = [
   },
 ];
 
+// Smaller sites, shown as a compact gallery under each platform's case studies. Names, places and the
+// one-line descriptions come from each live site; nothing here says what I did on it.
+export interface Site {
+  id: string;
+  name: string;
+  category: Category;
+  // What the business does, in a few words.
+  about: string;
+  platform: string;
+  place: string | null;
+  link: string;
+  shot: SiteShot;
+  // Tile accent, from the brand.
+  accent: string;
+  // An unofficial redesign of a real business's site, labelled as a concept on the site itself.
+  concept?: boolean;
+}
+
+// Gallery captures are smaller than the case-study ones: the tiles are about a quarter of the row.
+const siteShot = (name: string, site: string, height = 2000): SiteShot => ({
+  src: `/works/sites/${name}.webp`,
+  site,
+  width: 800,
+  height,
+});
+
+// Heading and note above each platform's gallery.
+export const GALLERY: Record<Category, { title: string; note: string }> = {
+  shopify: {
+    title: "More Shopify stores",
+    note: "More live stores I’ve worked on, including furniture and mattress retailers across the US.",
+  },
+  wordpress: {
+    title: "More WordPress sites",
+    note: "More live sites I’ve worked on, mostly for Australian businesses.",
+  },
+  react: {
+    title: "More builds and concepts",
+    note: "A Next.js site for a childcare centre, plus concepts: unofficial redesigns of local business sites, each labelled as a concept on the site itself.",
+  },
+};
+
+export const sites: Site[] = [
+  // ---- Shopify ----
+  {
+    id: "eva",
+    name: "Eva",
+    category: "shopify",
+    about: "Furniture, mattresses and linen, with showrooms in Sydney and Melbourne.",
+    platform: "Shopify",
+    place: "Australia",
+    link: "https://eva.com.au",
+    shot: siteShot("eva", "eva.com.au"),
+    accent: "#6f9a6a",
+  },
+  {
+    id: "coastcycles",
+    name: "Coast Cycles",
+    category: "shopify",
+    about: "Makers of the Buzzraw, a mini fat bike built as an unconventional commuter.",
+    platform: "Shopify",
+    place: null,
+    link: "https://coastcycles.com",
+    shot: siteShot("coastcycles", "coastcycles.com"),
+    accent: "#cfc8bb",
+  },
+  {
+    id: "garzafurniture",
+    name: "Garza Furniture",
+    category: "shopify",
+    about: "Furniture and mattress store with more than one location.",
+    platform: "Shopify",
+    place: "Corpus Christi, TX",
+    link: "https://www.garzafurniture.com",
+    shot: siteShot("garzafurniture", "garzafurniture.com"),
+    accent: "#f0603f",
+  },
+  {
+    id: "michaelshome",
+    name: "Michael’s Home",
+    category: "shopify",
+    about: "Family-owned furniture and mattress store.",
+    platform: "Shopify",
+    place: "Portland, OR",
+    link: "https://michaelshome.com",
+    shot: siteShot("michaelshome", "michaelshome.com"),
+    accent: "#8fb3e8",
+  },
+  {
+    id: "hottubfamily",
+    name: "Hot Tub Family",
+    category: "shopify",
+    about: "Hot tubs, swim spas, saunas and patio furniture.",
+    platform: "Shopify",
+    place: "Sacramento, CA",
+    link: "https://shop.hottubfamily.com",
+    shot: siteShot("hottubfamily", "shop.hottubfamily.com"),
+    accent: "#2a86cf",
+  },
+  {
+    id: "rattanshack",
+    name: "All Weather Patio & Rattan Shack",
+    category: "shopify",
+    about: "Outdoor and tropical furniture at discount prices.",
+    platform: "Shopify",
+    place: "Miami, FL",
+    link: "https://rattanshack.com",
+    shot: siteShot("rattanshack", "rattanshack.com"),
+    accent: "#3f73d8",
+  },
+  {
+    id: "bwotx",
+    name: "BWO Furniture & Mattress",
+    category: "shopify",
+    about: "Furniture and mattress store.",
+    platform: "Shopify",
+    place: "San Antonio, TX",
+    link: "https://bwotx.com",
+    shot: siteShot("bwotx", "bwotx.com"),
+    accent: "#4a6fd6",
+  },
+  {
+    id: "citysleepfurniture",
+    name: "City Sleep Furniture",
+    category: "shopify",
+    about: "Family-owned furniture store serving the South Bay since 2012.",
+    platform: "Shopify",
+    place: "San Jose, CA",
+    link: "https://citysleepfurniture.com",
+    shot: siteShot("citysleepfurniture", "citysleepfurniture.com"),
+    accent: "#a3ad45",
+  },
+  {
+    id: "furnishchicago",
+    name: "FurnishChicago",
+    category: "shopify",
+    about: "Online furniture store.",
+    platform: "Shopify",
+    place: "Chicago, IL",
+    link: "https://www.furnishchicago.com",
+    shot: siteShot("furnishchicago", "furnishchicago.com"),
+    accent: "#ccb484",
+  },
+  {
+    id: "shoptheos",
+    name: "Theo’s Mattress & Furniture",
+    category: "shopify",
+    about: "Factory-direct mattresses and furniture.",
+    platform: "Shopify",
+    place: "Columbus, OH",
+    link: "https://shoptheos.com",
+    shot: siteShot("shoptheos", "shoptheos.com"),
+    accent: "#d4283c",
+  },
+  {
+    id: "tappfurn",
+    name: "Tappahannock Furniture Store",
+    category: "shopify",
+    about: "Home furnishings for a range of styles and budgets.",
+    platform: "Shopify",
+    place: "Tappahannock, VA",
+    link: "https://tappfurn.com",
+    shot: siteShot("tappfurn", "tappfurn.com"),
+    accent: "#e0393e",
+  },
+  {
+    id: "kingdomfurniturenc",
+    name: "Kingdom Furniture Outlet",
+    category: "shopify",
+    about: "Living room, dining room and bedroom furniture.",
+    platform: "Shopify",
+    place: "Raleigh, NC",
+    link: "https://kingdomfurniturenc.com",
+    shot: siteShot("kingdomfurniturenc", "kingdomfurniturenc.com"),
+    accent: "#e46c3c",
+  },
+  {
+    id: "carlsfurnituregc",
+    name: "Carl’s Furniture",
+    category: "shopify",
+    about: "New and used furniture, from the living room to the bedroom.",
+    platform: "Shopify",
+    place: "Garden City, KS",
+    link: "https://carlsfurnituregc.com",
+    shot: siteShot("carlsfurnituregc", "carlsfurnituregc.com"),
+    accent: "#d9c46a",
+  },
+  {
+    id: "hearthandtimberfurniture",
+    name: "Hearth & Timber Furniture Co.",
+    category: "shopify",
+    about: "Locally owned furniture and appliance store.",
+    platform: "Shopify",
+    place: "Ebensburg, PA",
+    link: "https://hearthandtimberfurniture.com",
+    shot: siteShot("hearthandtimberfurniture", "hearthandtimberfurniture.com"),
+    accent: "#6f9a4a",
+  },
+  {
+    id: "plourdefurniturecompany",
+    name: "Plourde Furniture Co.",
+    category: "shopify",
+    about: "Furniture and mattresses from brands like Ashley and La-Z-Boy.",
+    platform: "Shopify",
+    place: "Caribou, ME",
+    link: "https://plourdefurniturecompany.com",
+    shot: siteShot("plourdefurniturecompany", "plourdefurniturecompany.com"),
+    accent: "#b0805a",
+  },
+
+  // ---- WordPress ----
+  {
+    id: "ronkaufman",
+    name: "Ron Kaufman",
+    category: "wordpress",
+    about: "Keynote speaker and author on building a service culture.",
+    platform: "WordPress",
+    place: null,
+    link: "https://www.ronkaufman.com",
+    shot: siteShot("ronkaufman", "ronkaufman.com"),
+    accent: "#e8743b",
+  },
+  {
+    id: "gjgardner",
+    name: "G.J. Gardner Homes",
+    category: "wordpress",
+    about: "Home builder with more than 40 years in the business.",
+    platform: "WordPress",
+    place: "Australia",
+    link: "https://www.gjgardner.com.au",
+    shot: siteShot("gjgardner", "gjgardner.com.au"),
+    accent: "#3d7cc9",
+  },
+  {
+    id: "footlogics",
+    name: "Footlogics USA",
+    category: "wordpress",
+    about: "Podiatrist-developed orthotic insoles and arch-support footwear.",
+    platform: "WordPress",
+    place: "United States",
+    link: "https://footlogics-orthotics.com",
+    shot: siteShot("footlogics", "footlogics-orthotics.com"),
+    accent: "#1f8fd6",
+  },
+  {
+    id: "tintacar",
+    name: "Tint a Car",
+    category: "wordpress",
+    about: "Window tinting for cars, homes and offices.",
+    platform: "WordPress",
+    place: "Australia",
+    link: "https://tintacar.com.au",
+    shot: siteShot("tintacar", "tintacar.com.au"),
+    accent: "#e4b40c",
+  },
+  {
+    id: "paragonfilms",
+    name: "Paragon Architectural Film Solutions",
+    category: "wordpress",
+    about: "Architectural window films, from a 3M Platinum Select Partner.",
+    platform: "WordPress",
+    place: "Australia",
+    link: "https://paragonfilms.com.au",
+    shot: siteShot("paragonfilms", "paragonfilms.com.au"),
+    accent: "#b08d57",
+  },
+  {
+    id: "schmickclub",
+    name: "Schmick",
+    category: "wordpress",
+    about: "Scratch and dent repairs, with a membership option.",
+    platform: "WordPress",
+    place: "Australia",
+    link: "https://schmickclub.com",
+    shot: siteShot("schmickclub", "schmickclub.com", 1879),
+    accent: "#2a6fd1",
+  },
+  {
+    id: "mepfilms",
+    name: "MEP Films",
+    category: "wordpress",
+    about: "Window and automotive film supplier.",
+    platform: "WordPress",
+    place: "Australia & New Zealand",
+    link: "https://mepfilms.com",
+    shot: siteShot("mepfilms", "mepfilms.com"),
+    accent: "#d9363e",
+  },
+  {
+    id: "llumarfilms",
+    name: "LLumar Window Films Australia",
+    category: "wordpress",
+    about: "Window films and paint protection film, with a local installer finder.",
+    platform: "WordPress",
+    place: "Australia",
+    link: "https://llumarfilms.com.au",
+    shot: siteShot("llumarfilms", "llumarfilms.com.au", 1938),
+    accent: "#d6302f",
+  },
+
+  // ---- React / Next.js, then concepts ----
+  {
+    id: "brixtons",
+    name: "Brixton’s Little Haven",
+    category: "react",
+    about: "Indoor playgroup, childcare and pre-K for children up to 13.",
+    platform: "Next.js",
+    place: "Lapu-Lapu City, PH",
+    link: "https://brixtonslittlehaven.vercel.app",
+    shot: siteShot("brixtons", "brixtonslittlehaven.vercel.app"),
+    accent: "#f08a6c",
+  },
+  {
+    id: "stafford-auto-air",
+    name: "Stafford Auto Air & Electrics",
+    category: "react",
+    about: "Auto electrical and air-con specialists.",
+    platform: "HTML/CSS",
+    place: "Stafford, Brisbane",
+    link: "https://stafford-auto-air.vercel.app",
+    shot: siteShot("stafford-auto-air", "stafford-auto-air.vercel.app"),
+    accent: "#f5c518",
+    concept: true,
+  },
+  {
+    id: "advanced-accident",
+    name: "Advanced Auto Accident Repair Centre",
+    category: "react",
+    about: "Family-owned smash repairer.",
+    platform: "HTML/CSS",
+    place: "Albion, Brisbane",
+    link: "https://advanced-accident-albion.vercel.app",
+    shot: siteShot("advanced-accident", "advanced-accident-albion.vercel.app"),
+    accent: "#b05cb0",
+    concept: true,
+  },
+  {
+    id: "halo-luxury",
+    name: "HALO Experience Luxury",
+    category: "react",
+    about: "European car servicing and repairs.",
+    platform: "HTML/CSS",
+    place: "Albion, Brisbane",
+    link: "https://halo-luxury-albion.vercel.app",
+    shot: siteShot("halo-luxury", "halo-luxury-albion.vercel.app"),
+    accent: "#cc9c54",
+    concept: true,
+  },
+  {
+    id: "it-mechanical",
+    name: "IT Mechanical",
+    category: "react",
+    about: "Servicing, roadworthies and performance upgrades.",
+    platform: "HTML/CSS",
+    place: "Salisbury, Brisbane",
+    link: "https://it-mechanical-salisbury.vercel.app",
+    shot: siteShot("it-mechanical", "it-mechanical-salisbury.vercel.app"),
+    accent: "#e42424",
+    concept: true,
+  },
+  {
+    id: "superior-automotive",
+    name: "Superior Automotive",
+    category: "react",
+    about: "European car specialists, established in 1985.",
+    platform: "HTML/CSS",
+    place: "Albion, Brisbane",
+    link: "https://earn-extra-superior-automotive-albi.vercel.app",
+    shot: siteShot("superior-automotive", "earn-extra-superior-automotive-albi.vercel.app"),
+    accent: "#e6b422",
+    concept: true,
+  },
+];
+
 export const projectsIn = (category: Category) => projects.filter((p) => p.category === category);
+export const sitesIn = (category: Category) => sites.filter((s) => s.category === category);
 export const projectById = Object.fromEntries(projects.map((p) => [p.id, p])) as Record<string, Project | undefined>;
 // In-page anchor of a project card.
 export const projectAnchor = (id: string) => `project-${id}`;

@@ -223,7 +223,7 @@ export const profile = {
     line: "Send your store link, what you want fixed or built, and your timeline. A short list of problems is enough to start.",
   },
   // Aside for the classic page's Selected work section.
-  workIntro: "Each card shows the business, what I built, and why it matters for sales or running costs. Results appear only where they are confirmed: I don't publish numbers I can't back up.",
+  workIntro: "Case studies show the business, what I built, and why it matters for sales or running costs. Results appear only where they are confirmed: I don't publish numbers I can't back up.",
 } as const;
 
 // Upwork link only once a real URL is set.
@@ -319,7 +319,7 @@ export const works: Work[] = [
     result: "Reusable Liquid sections and responsive landing pages for faster campaign delivery.",
     stack: ["Shopify", "Liquid", "Framer → Shopify", "Responsive design"],
     palette: { bg: "#f2f0ea", ink: "#111111", accent: "#ff4f1f" },
-    shots: [shot("atomic", "atomicgolf.com")],
+    shots: [shot("atomicgolf", "atomicgolf.com")],
   },
   {
     id: "freelance",
