@@ -29,6 +29,7 @@ export function SiteGallery({ id, title, note, sites }: { id: string; title: str
 function SiteCard({ site }: { site: Site }) {
   const titleId = `site-${site.id}-title`;
   const meta = [site.platform, site.place].filter(Boolean).join(" · ");
+  const badge = site.concept ? "Concept" : site.demo ? "Demo" : null;
   return (
     // .wt: hovering or focusing anywhere on the card scrolls the preview (globals.css).
     <article aria-labelledby={titleId} className="wt group/site relative flex w-full min-w-0 flex-col">
@@ -55,8 +56,8 @@ function SiteCard({ site }: { site: Site }) {
 
       {/* mt-auto lines the meta rows up along a row of cards */}
       <p className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-3 font-mono text-[10px] uppercase leading-[1.5] tracking-[0.14em] text-ink-muted">
-        {site.concept && (
-          <span className="rounded-full border border-accent/45 px-2 py-px tracking-[0.12em] text-accent">Concept</span>
+        {badge && (
+          <span className="rounded-full border border-accent/45 px-2 py-px tracking-[0.12em] text-accent">{badge}</span>
         )}
         <span>{meta}</span>
       </p>

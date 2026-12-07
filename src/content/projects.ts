@@ -361,6 +361,8 @@ export interface Site {
   accent: string;
   // An unofficial redesign of a real business's site, labelled as a concept on the site itself.
   concept?: boolean;
+  // A build for a fictional business, made as a portfolio demo and labelled as one on the site itself.
+  demo?: boolean;
 }
 
 // Gallery captures are smaller than the case-study ones: the tiles are about a quarter of the row.
@@ -383,7 +385,7 @@ export const GALLERY: Record<Category, { title: string; note: string }> = {
   },
   react: {
     title: "More builds and concepts",
-    note: "A Next.js site for a childcare centre, plus concepts: unofficial redesigns of local business sites, each labelled as a concept on the site itself.",
+    note: "A Next.js site for a childcare centre, a Django booking demo for a fictional dental clinic, and concepts: unofficial redesigns of local business sites, each labelled as a concept on the site itself.",
   },
 };
 
@@ -645,7 +647,7 @@ export const sites: Site[] = [
     accent: "#d6302f",
   },
 
-  // ---- React / Next.js, then concepts ----
+  // ---- React / Next.js, the Django demo, then concepts ----
   {
     id: "brixtons",
     name: "Brixton’s Little Haven",
@@ -656,6 +658,18 @@ export const sites: Site[] = [
     link: "https://brixtonslittlehaven.vercel.app",
     shot: siteShot("brixtons", "brixtonslittlehaven.vercel.app"),
     accent: "#f08a6c",
+  },
+  {
+    id: "ivory-oak-dental",
+    name: "Ivory & Oak Dental",
+    category: "react",
+    about: "Fictional clinic with live online booking and a staff dashboard.",
+    platform: "Django",
+    place: null,
+    link: "https://ivory-oak-dental-taupe.vercel.app",
+    shot: siteShot("ivory-oak-dental", "ivory-oak-dental-taupe.vercel.app"),
+    accent: "#3f8a72",
+    demo: true,
   },
   {
     id: "stafford-auto-air",

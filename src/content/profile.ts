@@ -115,7 +115,7 @@ export const profile = {
   skills: [
     {
       group: "Languages & Frameworks",
-      items: ["JavaScript (ES6+)", "React", "Next.js", "PHP", "Laravel", "Python", "Django", "HTML5", "CSS3/SASS", "Tailwind CSS"],
+      items: ["JavaScript (ES6+)", "jQuery", "React", "Next.js", "PHP", "Laravel", "Python", "Django", "HTML5", "CSS3/SASS", "Bootstrap", "Tailwind CSS"],
     },
     {
       group: "Commerce Platforms",
