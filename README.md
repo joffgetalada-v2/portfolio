@@ -38,7 +38,7 @@ In development, http://localhost:3000/dev/faces renders every book page side by 
 
 Options in `profile.ts`:
 
-- `links.upwork`: Upwork profile URL. Shown in the contact panel and on the classic page when set.
+- `links.upwork`: Upwork profile URL. Shown in the contact panel and on the classic page only when `showUpwork` is true.
 - `showPhone`: shows the phone number publicly. Off by default.
 - `works[].image`: screenshot path, e.g. `"/works/gameology.webp"` in `public/works/`. Replaces the
   illustration on the book page.

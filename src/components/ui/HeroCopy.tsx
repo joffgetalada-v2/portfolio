@@ -89,7 +89,7 @@ export function HeroCopy() {
               onClick={() => setContactOpen(true)}
               className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full bg-[#f3f3ef] px-4 text-[13px] font-medium text-[#0b0b0a] transition-colors hover:bg-white"
             >
-              Hire me on Upwork
+              Get in touch
             </button>
           )}
           <a

@@ -54,7 +54,7 @@ export function ClassicPortfolio() {
               {...(upworkUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="inline-flex h-11 items-center gap-2 rounded-full bg-[#f3f3ef] px-5 text-[14px] font-medium text-[#0b0b0a] transition-colors hover:bg-white"
             >
-              Hire me on Upwork
+              {upworkUrl ? "Hire me on Upwork" : "Get in touch"}
               <ArrowIcon dir={upworkUrl ? "up-right" : "right"} className="size-4" />
             </a>
             <a

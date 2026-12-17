@@ -17,6 +17,8 @@ export const profile = {
   // Hidden unless showPhone is true.
   phone: "+63 917 174 4467",
   showPhone: false,
+  // Upwork link stays here but is hidden unless showUpwork is true.
+  showUpwork: false,
   links: {
     linkedin: "https://linkedin.com/in/joffreygetalada",
     github: "https://github.com/joffgetalada-v2",
@@ -226,8 +228,9 @@ export const profile = {
   workIntro: "Case studies show the business, what I built, and why it matters for sales or running costs. Results appear only where they are confirmed: I don't publish numbers I can't back up.",
 } as const;
 
-// Upwork link only once a real URL is set.
-export const upworkUrl = /^https?:\/\//.test(profile.links.upwork) ? profile.links.upwork : null;
+// Upwork link only when shown and a real URL is set.
+export const upworkUrl =
+  profile.showUpwork && /^https?:\/\//.test(profile.links.upwork) ? profile.links.upwork : null;
 
 export type WorkId =
   | "gameology"

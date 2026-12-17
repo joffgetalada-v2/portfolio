@@ -58,7 +58,6 @@ export const metadata: Metadata = {
     "Next.js developer",
     "Core Web Vitals",
     "e-commerce engineer",
-    "Upwork Shopify developer",
     "Joffrey Getalada",
     "Joffrey Anthony Getalada",
   ],
