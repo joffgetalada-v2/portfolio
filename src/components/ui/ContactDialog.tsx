@@ -54,7 +54,7 @@ export function ContactDialog() {
 
         <div className="px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 sm:px-9 sm:pb-8 sm:pt-7">
           <div className="flex items-start justify-between gap-4">
-            <p className="pt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Get in touch</p>
+            <p className="pt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Contact</p>
             <button
               type="button"
               onClick={() => setContactOpen(false)}

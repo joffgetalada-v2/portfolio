@@ -2,7 +2,9 @@ import { CATEGORIES, GALLERY, projectsIn, sitesIn } from "@/content/projects";
 import { CategoryTabs, type CategoryPanel } from "./CategoryTabs";
 import { ProjectCard } from "./ProjectCard";
 import { SiteGallery } from "./SiteGallery";
+import { Testimonials } from "@/components/Testimonials";
 import { StoreDirectory } from "./StoreDirectory";
+import { TrackingStudy } from "./TrackingStudy";
 
 // Card numbers run across categories in page order.
 const numbers = new Map(CATEGORIES.flatMap((c) => projectsIn(c.id)).map((p, i) => [p.id, i + 1]));
@@ -32,5 +34,11 @@ export function WorkList() {
       ),
     }));
 
-  return <CategoryTabs label="Work by platform" panels={panels} />;
+  return (
+    <>
+      <CategoryTabs label="Work by platform" panels={panels} />
+      <TrackingStudy />
+      <Testimonials />
+    </>
+  );
 }

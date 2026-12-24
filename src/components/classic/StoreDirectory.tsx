@@ -1,4 +1,4 @@
-import { workById } from "@/content/profile";
+import { profile, workById } from "@/content/profile";
 import storeData from "@/content/shopify-stores.json";
 import { StoresMosaic } from "./tiles/StoresMosaic";
 
@@ -105,7 +105,7 @@ export function StoreDirectory() {
         </div>
       </div>
 
-      {stores.length > 0 && (
+      {profile.showStoreList && stores.length > 0 && (
         <div className="mt-14 md:mt-16">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
             <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-muted">

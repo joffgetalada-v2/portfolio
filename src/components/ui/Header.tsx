@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 import { usePortfolio } from "@/lib/store";
@@ -41,6 +42,13 @@ export function Header() {
         </a>
 
         <nav aria-label="Primary" className="pointer-events-auto flex items-center gap-1 sm:gap-2">
+          <Link
+            href="/agencies"
+            prefetch={false}
+            className="hidden rounded-full px-3 py-2 text-[13px] text-ink-muted transition-colors hover:text-ink sm:inline-flex"
+          >
+            For agencies
+          </Link>
           <a
             href="#classic"
             className="hidden rounded-full px-3 py-2 text-[13px] text-ink-muted transition-colors hover:text-ink min-[400px]:inline-flex"
@@ -53,7 +61,7 @@ export function Header() {
             onClick={() => setContactOpen(true)}
             className="inline-flex h-9 items-center rounded-full bg-[#f3f3ef] px-4 text-[13px] font-medium tracking-[-0.01em] text-[#0b0b0a] shadow-[0_0_0_1px_rgba(0,0,0,0.55),0_1px_0_rgba(255,255,255,0.4)_inset,0_8px_24px_-12px_rgba(0,0,0,0.8)] transition-[background-color,transform] duration-200 hover:bg-white active:scale-[0.97]"
           >
-            Get in Touch
+            Contact
           </button>
         </nav>
       </div>

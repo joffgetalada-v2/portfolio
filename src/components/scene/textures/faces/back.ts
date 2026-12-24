@@ -34,18 +34,22 @@ export function drawToolkit(p: Page) {
   const count = profile.skills.reduce((n, g) => n + g.items.length, 0);
   text(p, `${profile.skills.length} groups · ${count} tools`, x1, 252, { ...label, align: "right", color: PAPER.muted });
 
+  // Two rows: four groups, then the rest, each row filling the width.
   const groups = profile.skills;
-  const gap = 26;
-  const colW = (x1 - x0 - gap * (groups.length - 1)) / groups.length;
-  const top = 338;
+  const cols = 4;
+  const gap = 34;
+  const rowTops = [338, 580];
   const per = 1.6;
   const active = t > 0 ? Math.floor(t / per) % groups.length : -1;
   const k = t > 0 ? fract(t / per) : 0;
 
-  const titleSt: TextStyle = { size: 20, family: "mono", upper: true, track: 0.06 };
-  const maxTitle = Math.max(...groups.map((g) => wrap(p, g.group, colW, titleSt).length));
+  const titleSt: TextStyle = { size: 20, family: "mono", upper: true, track: 0.04 };
   groups.forEach((g, i) => {
-    const x = x0 + i * (colW + gap);
+    const row = Math.floor(i / cols);
+    const inRow = Math.min(cols, groups.length - row * cols);
+    const colW = (x1 - x0 - gap * (inRow - 1)) / inRow;
+    const x = x0 + (i % cols) * (colW + gap);
+    const top = rowTops[row];
     const on = i === active;
     const dimmed = active >= 0 && !on;
     // Accent sweep on the active group.
@@ -57,12 +61,8 @@ export function drawToolkit(p: Page) {
     }
     ctx.globalAlpha = dimmed ? 0.55 : 1;
     text(p, pad2(i + 1), x, top + 2, { size: 20, family: "mono", color: PAPER.accent });
-    const titleLines = wrap(p, g.group, colW, titleSt);
-    titleLines.forEach((ln, j) => text(p, ln, x, top + 36 + j * 25, { ...titleSt, color: PAPER.ink }));
-    let y = top + 36 + maxTitle * 25 + 24;
-    for (const it of g.items) {
-      y = para(p, it, x, y, colW, { size: 22, lh: 28, color: PAPER.ink, track: -0.006 }) + 6;
-    }
+    const y = para(p, g.group.toUpperCase(), x, top + 32, colW, { ...titleSt, lh: 25, color: PAPER.ink });
+    para(p, g.items.join(", "), x, y + 10, colW, { size: 20, lh: 26, color: PAPER.ink, track: -0.006 });
     ctx.globalAlpha = 1;
   });
 }
@@ -149,7 +149,7 @@ export function drawProcess(p: Page) {
   text(p, profile.markets.slice(0, half).join(" · "), x1, 204, { size: 21, color: PAPER.ink, align: "right" });
   text(p, profile.markets.slice(half).join(" · "), x1, 234, { size: 21, color: PAPER.ink, align: "right" });
 
-  const items = profile.strengths;
+  const items = profile.strengths.slice(0, 4);
   const gap = 34;
   const colW = (x1 - x0 - gap * (items.length - 1)) / items.length;
   const top = 344;
@@ -287,5 +287,5 @@ export function drawContact(p: Page) {
   ctx.fill();
   text(p, cta, bx + 32, by + 33, { size: 22, weight: 600, color: PAPER.bg, baseline: "middle" });
   arrow(ctx, bx + cw - 50, by + 32, 20, PAPER.bg, 2);
-  text(p, "Click this page to get in touch", x1, by + 102, { ...label, align: "right" });
+  text(p, "Click this page for contact details", x1, by + 102, { ...label, align: "right" });
 }

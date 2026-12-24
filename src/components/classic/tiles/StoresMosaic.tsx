@@ -3,20 +3,13 @@ import Image from "next/image";
 import { storeThumbs, type StoreThumb } from "@/content/stores";
 import { TileChip, TileMeta, TileShell, type TileInfo } from "./TileShell";
 
-// Wall of store home pages in drifting columns. Each store sits in one column only, so neighbouring
-// columns never show the same one.
-
-// shift (% of wall height) staggers the rows, mostly for reduced motion where nothing moves.
+// Wall of store home pages in slowly drifting columns. Every store appears once.
 const COLUMNS = [
-  { dur: "46s", dir: "up", shift: 0 },
-  { dur: "38s", dir: "down", shift: -7 },
-  { dur: "50s", dir: "up", shift: -3 },
-  { dur: "42s", dir: "down", shift: -10 },
-  { dur: "48s", dir: "up", shift: 4 },
+  { dur: "46s", dir: "up" },
+  { dur: "38s", dir: "down" },
+  { dur: "50s", dir: "up" },
+  { dur: "42s", dir: "down" },
 ] as const;
-
-// The marquee moves by one copy (.wt-marquee), the other copies fill the visible height meanwhile.
-const COPIES = 3;
 
 export function StoresMosaic({ tile, className }: { tile: TileInfo; className?: string }) {
   const columns = COLUMNS.map((_, ci) => storeThumbs.filter((_, i) => i % COLUMNS.length === ci));
@@ -27,22 +20,12 @@ export function StoresMosaic({ tile, className }: { tile: TileInfo; className?: 
   return (
     <TileShell tile={tile} className={className}>
       <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="wt-wall absolute -inset-x-[16%] -inset-y-[36%] flex rotate-[-10deg] gap-[2%]">
+        <div className="wt-wall absolute -inset-x-[16%] -inset-y-[36%] flex rotate-[-10deg] items-center gap-[2%]">
           {COLUMNS.map((col, ci) => (
-            <div key={ci} className="min-w-0 flex-1" style={{ transform: `translateY(${col.shift}%)` }}>
-              <div
-                className="wt-marquee"
-                data-dir={col.dir}
-                style={{ "--wt-dur": col.dur, "--wt-copies": COPIES } as CSSProperties}
-              >
-                {Array.from({ length: COPIES }, (_, copy) => (
-                  <div key={copy} aria-hidden={copy > 0 || undefined}>
-                    {columns[ci].map((store) => (
-                      <StoreCard key={store.domain} store={store} decorative={copy > 0} />
-                    ))}
-                  </div>
-                ))}
-              </div>
+            <div key={ci} className="wt-drift min-w-0 flex-1" data-dir={col.dir} style={{ "--wt-dur": col.dur } as CSSProperties}>
+              {columns[ci].map((store) => (
+                <StoreCard key={store.domain} store={store} />
+              ))}
             </div>
           ))}
         </div>
@@ -69,28 +52,28 @@ export function StoresMosaic({ tile, className }: { tile: TileInfo; className?: 
 
         <TileChip place="flow">
           <span className="font-mono text-[8.5px] uppercase leading-[1.45] tracking-[0.14em] opacity-80 sm:text-[9px]">
-            Stores worked on
+            Store home pages
             <br />
-            Live captures
+            I&rsquo;ve worked on
           </span>
         </TileChip>
       </div>
 
-      <figcaption className="sr-only">Home pages of Shopify stores worked on or managed</figcaption>
+      <figcaption className="sr-only">Home pages of Shopify stores I have worked on</figcaption>
     </TileShell>
   );
 }
 
-// Styled by .wt-card in globals.css: every card renders COPIES times, so its markup stays minimal.
-function StoreCard({ store, decorative }: { store: StoreThumb; decorative: boolean }) {
+// Styled by .wt-card in globals.css.
+function StoreCard({ store }: { store: StoreThumb }) {
   return (
     <div className="wt-card">
       <Image
         src={store.src}
-        alt={decorative ? "" : `${store.domain} home page`}
+        alt={`${store.domain} home page`}
         width={320}
         height={200}
-        // Already sized for the ~110px columns. A srcset per card would add ~100 KB to the page HTML.
+        // Already sized for the ~140px columns. A srcset per card would add ~100 KB to the page HTML.
         unoptimized
         loading="lazy"
         draggable={false}

@@ -1,3 +1,4 @@
+import { caseStudies } from "./case-studies";
 import { shot, workById, type SiteShot } from "./profile";
 
 // Project cards and site galleries on the classic page. Fill unknowns (null) only with confirmed facts.
@@ -51,23 +52,6 @@ export interface Project {
 export const projects: Project[] = [
   // ---- Shopify / Shopify Plus ----
   {
-    id: "gameology",
-    name: "Gameology",
-    client: "Gameology",
-    country: "Australia",
-    platform: "Shopify",
-    category: "shopify",
-    subTags: ["Theme customization"],
-    year: null, // TODO
-    scope: "Theme customization: custom sections, templates, and front-end changes on the existing theme.",
-    stack: ["Shopify", "Liquid"],
-    value: "Custom sections and templates on the existing theme give the store new layouts without paying for a full rebuild.",
-    result: null, // TODO
-    link: "https://www.gameology.com.au",
-    screenshots: [shot("gameology", "gameology.com.au")],
-    palette: workById.gameology.palette,
-  },
-  {
     id: "timex",
     name: "Timex & Guess Watches",
     client: "Timex Group · TMX Philippines Inc.",
@@ -79,7 +63,7 @@ export const projects: Project[] = [
     scope: "Multi-market storefronts on SFCC and Shopify: product pages, navigation, content modules, checkout-related UI, and Core Web Vitals.",
     stack: ["Salesforce Commerce Cloud (Demandware)", "Shopify", "Liquid", "JavaScript", "SASS", "Lighthouse", "GTmetrix", "Jira"],
     value: "Product pages, navigation, and checkout-related screens are where shoppers decide to buy, so changes were checked before release.",
-    result: "Retained for 6+ years; recurring defects reduced through documented procedures and standard quality checks.",
+    result: caseStudies.timex?.result ?? null,
     link: "https://timex.com",
     screenshots: [shot("timex", "timex.com"), shot("guess", "guesswatches.com")],
     palette: { bg: "#0d1b2a", ink: "#f4efe6", accent: "#c9a227" },
@@ -91,7 +75,8 @@ export const projects: Project[] = [
     country: null, // TODO
     platform: "Shopify Plus",
     category: "shopify",
-    subTags: ["Shopify Plus", "Speed optimization"],
+    // Shopify Plus is the platform above, so it isn't repeated here.
+    subTags: ["Speed optimization"],
     year: null, // TODO
     scope: "Front-end enhancements, mobile improvements, performance work, and ongoing production support.",
     stack: ["Shopify Plus", "Liquid", "JavaScript", "CSS3/SASS"],
@@ -113,10 +98,27 @@ export const projects: Project[] = [
     scope: "Moved marketing content from Framer to Shopify, built reusable Liquid sections and responsive landing pages for faster campaign delivery.",
     stack: ["Shopify", "Liquid", "Responsive design"],
     value: "Campaign pages moved into Shopify from a separate Framer site, and reusable sections let new landing pages go up faster.",
-    result: null, // TODO
+    result: caseStudies.atomic?.result ?? null,
     link: "https://atomicgolf.com",
     screenshots: [shot("atomicgolf", "atomicgolf.com")],
     palette: { bg: "#f2f0ea", ink: "#111111", accent: "#ff4f1f" },
+  },
+  {
+    id: "gameology",
+    name: "Gameology",
+    client: "Gameology",
+    country: "Australia",
+    platform: "Shopify",
+    category: "shopify",
+    subTags: ["Theme customization"],
+    year: null, // TODO
+    scope: "Theme customization: custom sections, templates, and front-end changes on the existing theme.",
+    stack: ["Shopify", "Liquid"],
+    value: "Custom sections and templates on the existing theme give the store new layouts without paying for a full rebuild.",
+    result: null, // TODO
+    link: "https://www.gameology.com.au",
+    screenshots: [shot("gameology", "gameology.com.au")],
+    palette: workById.gameology.palette,
   },
   {
     id: "dashcamsrus",
@@ -149,7 +151,7 @@ export const projects: Project[] = [
     scope: "Led a full storefront rebuild on WordPress and WooCommerce, with product and content transfer.",
     stack: ["WordPress", "WooCommerce", "PHP", "Technical SEO", "Data migration"],
     value: "Preserving SEO through the rebuild protects the Google traffic the store had already earned.",
-    result: "SEO preserved through the rebuild.",
+    result: caseStudies.artisan?.result ?? null,
     link: null, // TODO
     screenshots: [],
     palette: { bg: "#efe6d8", ink: "#2b211a", accent: "#a4532f" },

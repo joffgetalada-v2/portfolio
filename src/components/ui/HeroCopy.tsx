@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { profile, upworkUrl } from "@/content/profile";
+import { profile } from "@/content/profile";
 import { LAST_PAGE } from "@/components/scene/book-config";
 import { usePortfolio } from "@/lib/store";
 import { ArrowIcon } from "./icons";
@@ -73,25 +74,14 @@ export function HeroCopy() {
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-2.5 [@media(max-height:500px)]:mt-3 [@media(max-width:767px)_and_(max-height:700px),(max-width:374px)]:mt-3">
-          {upworkUrl ? (
-            <a
-              href={upworkUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full bg-[#f3f3ef] px-4 text-[13px] font-medium text-[#0b0b0a] transition-colors hover:bg-white"
-            >
-              Hire me on Upwork
-              <ArrowIcon dir="up-right" className="size-4" />
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setContactOpen(true)}
-              className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full bg-[#f3f3ef] px-4 text-[13px] font-medium text-[#0b0b0a] transition-colors hover:bg-white"
-            >
-              Get in touch
-            </button>
-          )}
+          <Link
+            href="/agencies"
+            prefetch={false}
+            className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full bg-[#f3f3ef] px-4 text-[13px] font-medium text-[#0b0b0a] transition-colors hover:bg-white"
+          >
+            Work with me
+            <ArrowIcon className="size-4" />
+          </Link>
           <a
             href={`mailto:${profile.email}`}
             className="pointer-events-auto inline-flex h-10 items-center rounded-full border border-white/20 bg-white/[0.03] px-4 text-[13px] text-ink backdrop-blur-sm transition-colors duration-200 hover:border-white/45 hover:bg-white/[0.08]"
@@ -162,7 +152,7 @@ export function HeroCopy() {
             onClick={() => setContactOpen(true)}
             className="pointer-events-auto inline-flex h-10 items-center rounded-full bg-[#f3f3ef] px-4 text-[13px] font-medium text-[#0b0b0a] transition-colors hover:bg-white"
           >
-            Get in Touch
+            Get in touch
           </button>
         </div>
       </div>

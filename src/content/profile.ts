@@ -7,27 +7,29 @@ export const profile = {
   role: "Senior Shopify Plus Developer",
   headline: "Senior Shopify Plus Developer",
   // Hero and classic header lead.
-  pitch: "For business owners on Shopify: I build, speed up and fix stores so shoppers find the right product faster and the pages that take orders keep working.",
+  pitch: "White-label Shopify Plus developer for agencies, and a hands-on fixer for brands.",
   // Proof line under the pitch.
   subline: "100+ Shopify stores · 6+ years on Timex & Guess · 12+ years in e-commerce · Brands in US, EU, AU, NZ, SG",
   location: "Cebu, Philippines",
   timezone: "GMT+8",
-  availability: "Remote · overlap with US, AU & EU hours",
+  availability: "Remote · overlap with AU/NZ, UK/EU & US hours",
   email: "joffgetalada@gmail.com",
   // Hidden unless showPhone is true.
   phone: "+63 917 174 4467",
   showPhone: false,
   // Upwork link stays here but is hidden unless showUpwork is true.
   showUpwork: false,
+  // The A to Z store list (shopify-stores.json) under the store wall. Off: it needs each client's OK first.
+  showStoreList: false,
   links: {
     linkedin: "https://linkedin.com/in/joffreygetalada",
     github: "https://github.com/joffgetalada-v2",
     upwork: "https://www.upwork.com/freelancers/joffreyanthonyg",
   },
   summary:
-    "Senior Shopify Plus Developer for business owners who want a store that loads fast, is easy to shop, and is simple to update. 12+ years in e-commerce for brands in the US, Europe, Australia, New Zealand, and Singapore: 100+ Shopify and Shopify Plus stores delivered, and 6+ years on the Timex and Guess Watches storefronts.",
+    "Senior Shopify Plus developer with 12+ years in e-commerce for brands in the US, Europe, Australia, New Zealand and Singapore. Delivered 100+ Shopify and Shopify Plus stores and spent 6+ years in-house on the Timex and Guess Watches storefronts. Focused on work that affects sales: product pages, navigation, page speed, campaign pages, migrations and root-cause fixes.",
   summaryMore:
-    "New builds on free themes, free-to-premium theme migrations, premium theme revamps, custom front-end and back-end work, speed optimization, app integrations, and platform migrations, plus WordPress/WooCommerce and React/Next.js. Works as the sole developer for small businesses or in 3–5 person teams for mid-to-large clients, owning code review, testing, and release quality. Uses AI as a coding assistant only, preferring to write the code and check every change personally.",
+    "Available for white-label work with agencies (inside the agency’s tickets and tools, no client contact unless requested) and for fixed-price projects or retainers with brands. Works as sole engineer for small businesses and within 3–5 person teams for mid-to-large clients.",
   stats: [
     { value: "12+", label: "Years shipping production e-commerce" },
     { value: "100+", label: "Shopify & Shopify Plus stores" },
@@ -35,26 +37,35 @@ export const profile = {
     { value: "5", label: "Markets: US, EU, AU, NZ, SG" },
   ],
   markets: ["United States", "Europe", "Australia", "New Zealand", "Singapore"],
+  // The book's "How I help" page shows the first four.
   strengths: [
     {
-      title: "Your whole store, one developer",
-      body: "100+ Shopify and Shopify Plus stores delivered end to end: new builds, theme migrations and revamps, custom code, speed work, app integrations, and platform migrations.",
+      title: "Agency-ready",
+      body: "Built client sites at Monstar Lab Cebu and Social Media Enterprise (Singapore); works from tickets in Jira, HubSpot or Zendesk and ships through Git.",
     },
     {
-      title: "Retained 6+ years by Timex",
-      body: "Built and maintained the Timex and Guess Watches storefronts across international markets, with product, design, marketing, and QA teams.",
+      title: "Reliability",
+      body: "Retained 6+ years on the Timex and Guess Watches storefronts (Shopify, SFCC); reduced recurring defects.",
     },
     {
-      title: "Speed work that protects sales",
-      body: "Core Web Vitals work in small, regression-tested releases that protect the carts, filters, menus, and integrations your sales run on.",
+      title: "Speed without regressions",
+      body: "Core Web Vitals work in small, tested releases that protect carts, filters and menus.",
     },
     {
-      title: "Fewer repeat bugs",
-      body: "Problems traced to the root cause across theme code, JavaScript, apps, and settings. At Timex, documented procedures and standard quality checks reduced recurring defects.",
+      title: "Scale of delivery",
+      body: "100+ Shopify and Shopify Plus stores, including new builds, theme migrations and revamps, custom development, speed work, app integrations and platform migrations.",
+    },
+    {
+      title: "Remote across time zones",
+      body: "10+ years of remote delivery. GMT+8 overlaps Australia/NZ business hours and UK/EU mornings, with overnight turnaround for US teams.",
+    },
+    {
+      title: "AI-accelerated, human-reviewed",
+      body: "Uses AI coding tools such as Claude Code to draft code, theme changes and ticket replies; reviews and tests every change on a preview theme or staging site before it ships.",
     },
   ],
   // Who the work is for, above the services.
-  audience: "I work with business owners and e-commerce managers in the US, Europe, Australia, New Zealand, and Singapore: as the sole developer for small businesses, or in a 3–5 person team for mid-to-large clients.",
+  audience: "I work with agencies that need a senior Shopify developer behind their own brand, and directly with brands in the US, Europe, Australia, New Zealand and Singapore.",
   // What a store owner gets. proofIds are project ids in projects.ts; proofNote names them in the same order.
   services: [
     {
@@ -83,7 +94,7 @@ export const profile = {
     {
       outcome: "Fix the bugs and app clashes that cost orders",
       problem: "An app update or theme change breaks the cart, filters, or menu, and nobody can tell you why.",
-      approach: "I trace the root cause across theme code, JavaScript, app conflicts, and platform settings, then fix it. I also set up and test Klaviyo, reviews, preorder, and back-in-stock apps with your theme.",
+      approach: "I trace the root cause across theme code, JavaScript, app conflicts, and platform settings, then fix it. I also set up and test Klaviyo, reviews, preorder, and back-in-stock apps with your theme, and troubleshoot GA4, Google Tag Manager and Meta Pixel tracking.",
       proofIds: ["timex", "malbon"],
       proofNote: "Timex & Guess: recurring defects reduced through documented procedures and quality checks. Malbon: production support.",
     },
@@ -116,32 +127,34 @@ export const profile = {
   ],
   skills: [
     {
-      group: "Languages & Frameworks",
-      items: ["JavaScript (ES6+)", "jQuery", "React", "Next.js", "PHP", "Laravel", "Python", "Django", "HTML5", "CSS3/SASS", "Bootstrap", "Tailwind CSS"],
+      group: "Shopify",
+      items: ["Shopify", "Shopify Plus", "Liquid", "Custom sections and templates", "Shopify CLI", "Theme migrations", "App integrations"],
+    },
+    { group: "Other platforms", items: ["WordPress", "WooCommerce", "Salesforce Commerce Cloud (Demandware)"] },
+    {
+      group: "Front end",
+      items: ["JavaScript (ES6+)", "jQuery", "React", "Next.js", "HTML5", "CSS3/SASS", "Tailwind CSS", "Bootstrap"],
     },
     {
-      group: "Commerce Platforms",
-      items: ["Shopify", "Shopify Plus", "Liquid", "Shopify CLI", "Salesforce Commerce Cloud (Demandware)", "WooCommerce", "WordPress"],
+      group: "Back end & data",
+      items: ["PHP", "Laravel", "Python", "Django", "MySQL", "REST APIs and third-party integrations"],
     },
     {
-      group: "Engineering",
+      group: "Performance & quality",
       items: [
-        "REST API & third-party integrations",
-        "Platform migrations",
         "Core Web Vitals",
+        "Google Lighthouse",
+        "GTmetrix",
         "Technical SEO",
         "Accessibility",
-        "Debugging & root-cause analysis",
         "Cross-browser testing",
+        "Debugging and root-cause analysis",
       ],
     },
+    { group: "Marketing & tracking", items: ["Klaviyo", "GA4", "Google Tag Manager", "Meta Pixel"] },
     {
-      group: "Data & Tools",
-      items: ["MySQL", "Git", "GitHub", "GitLab", "Bitbucket", "Figma", "Google Lighthouse", "GTmetrix", "Agile/Scrum"],
-    },
-    {
-      group: "Helpdesk & CRM",
-      items: ["Jira", "HubSpot", "Zendesk"],
+      group: "Workflow & tools",
+      items: ["Git (GitHub, GitLab, Bitbucket)", "Figma", "Jira", "HubSpot", "Zendesk", "Agile/Scrum", "Claude Code"],
     },
   ],
   experience: [
@@ -155,11 +168,11 @@ export const profile = {
       start: 2016,
       end: null as number | null,
       points: [
-        "Built, migrated, and optimized 100+ Shopify and Shopify Plus stores, owning delivery from requirements and Figma handoff through Git-based development, launch, and post-release monitoring.",
+        "Built, migrated and optimized 100+ Shopify and Shopify Plus stores, owning delivery from requirements and Figma handoff through Git-based development, launch and post-release monitoring.",
         "Optimized page speed on client stores in small, regression-tested releases; typical Google PageSpeed scores went from 20–30 to 50–70 on mobile and from 45–50 to 70–90 on desktop.",
-        "Resolved complex production issues on live stores as sole engineer for small businesses and within 3–5 person teams for mid-to-large clients, tracing root causes across theme code, JavaScript, app conflicts, and platform settings.",
-        "Handled tasks, tickets, and support requests in clients’ Jira, HubSpot, or Zendesk.",
-        "Integrated and validated Klaviyo, preorder and back-in-stock apps, store locators, analytics, reviews, and marketing platforms, the tools stores use to capture and keep customers.",
+        "Resolved complex production issues on live stores as sole engineer for small businesses and within 3–5 person teams for mid-to-large clients, tracing root causes across theme code, JavaScript, app conflicts and platform settings.",
+        "Handle tickets in clients’ Jira, HubSpot or Zendesk, including landing pages and ongoing site maintenance.",
+        "Integrated and validated Klaviyo, preorder and back-in-stock apps, store locators, reviews and marketing platforms; set up and troubleshoot GA4, Google Tag Manager and Meta Pixel tracking.",
         "Led a full storefront rebuild for The Artisan Collective on WordPress and WooCommerce, moving products and content and preserving SEO to protect existing search traffic.",
       ],
     },
@@ -171,11 +184,10 @@ export const profile = {
       start: 2018,
       end: 2024,
       points: [
-        "Built and maintained production code for the Timex and Guess Watches storefronts across international markets on Shopify and Salesforce Commerce Cloud (Demandware), using JavaScript, Liquid, HTML5, and CSS3/SASS.",
-        "Refined product pages, navigation, content modules, and checkout-related interfaces with product, design, marketing, and QA teams to make the path to purchase clearer.",
-        "Checked speed before deployment: found bottlenecks with Lighthouse and GTmetrix, optimized front-end assets, and verified Core Web Vitals.",
+        "Built and maintained production code for the Timex and Guess Watches storefronts across international markets on Shopify and Salesforce Commerce Cloud (Demandware), using JavaScript, Liquid, HTML5 and CSS3/SASS.",
+        "Refined product pages, navigation, content modules and checkout-related interfaces with product, design, marketing and QA teams to make the path to purchase clearer.",
+        "Checked speed before deployment: found bottlenecks with Lighthouse and GTmetrix, optimized front-end assets and verified Core Web Vitals.",
         "Reduced recurring storefront defects by documenting development procedures and standardizing quality checks within Agile/Scrum workflows in Jira.",
-        "Retained for 6+ years supporting evolving commerce platforms and global business priorities.",
       ],
     },
     {
@@ -185,10 +197,7 @@ export const profile = {
       period: "Sep 2016 – Jun 2018",
       start: 2016,
       end: 2018,
-      points: [
-        "Built custom WordPress themes, plugins, and reusable templates for clients with PHP, MySQL, JavaScript, HTML5, and CSS3.",
-        "Developed the Yoshinoya website from the ground up and a responsive site for Nuat Thai Spa.",
-      ],
+      points: ["Custom themes, plugins and templates for clients, including the Yoshinoya and Nuat Thai Spa sites."],
     },
     {
       role: "Full Stack WordPress Developer",
@@ -197,10 +206,7 @@ export const profile = {
       period: "Mar 2015 – Mar 2016",
       start: 2015,
       end: 2016,
-      points: [
-        "Developed and maintained WordPress and Laravel applications for multiple clients, covering front-end features, PHP functionality, database updates, and technical SEO for search visibility.",
-        "Managed website and server migrations with backups, DNS and hosting changes, and production validation to keep client sites online through each move.",
-      ],
+      points: ["WordPress and Laravel apps for multiple clients; site and server migrations."],
     },
     {
       role: "IT Administrator",
@@ -209,9 +215,7 @@ export const profile = {
       period: "Mar 2014 – Mar 2015",
       start: 2014,
       end: 2015,
-      points: [
-        "Maintained the online store, advertising websites, and day-to-day IT operations; built HTML email templates for marketing campaigns.",
-      ],
+      points: ["Online store, IT operations and HTML email templates for campaigns."],
     },
   ],
   education: {
@@ -222,7 +226,7 @@ export const profile = {
   languages: ["English (professional working proficiency)", "Filipino (native)"],
   contact: {
     headline: "Tell me what’s holding your store back.",
-    line: "Send your store link, what you want fixed or built, and your timeline. A short list of problems is enough to start.",
+    line: "Send a ticket, or your store link with what you want fixed or built and your timeline. A short list is enough to start.",
   },
   // Aside for the classic page's Selected work section.
   workIntro: "Case studies show the business, what I built, and why it matters for sales or running costs. Results appear only where they are confirmed: I don't publish numbers I can't back up.",
@@ -330,7 +334,7 @@ export const works: Work[] = [
     title: "100+ Shopify stores",
     client: "International clients",
     kind: "Freelance practice",
-    platform: "Shopify · Shopify Plus",
+    platform: "Shopify and Shopify Plus",
     period: "2016 – Present",
     role: "Senior E-Commerce Engineer (Freelance)",
     summary:

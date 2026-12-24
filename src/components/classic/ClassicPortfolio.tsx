@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { profile, upworkUrl } from "@/content/profile";
 import { site } from "@/content/site";
 import { Wordmark } from "@/components/ui/BrandGlyph";
 import { ArrowIcon } from "@/components/ui/icons";
+import { OffersShort } from "./OffersShort";
 import { Label, Section } from "./Section";
 import { Services } from "./Services";
 import { WorkList } from "./WorkList";
@@ -49,14 +51,14 @@ export function ClassicPortfolio() {
             ))}
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a
-              href={upworkUrl ?? "#contact"}
-              {...(upworkUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            <Link
+              href="/agencies"
+              prefetch={false}
               className="inline-flex h-11 items-center gap-2 rounded-full bg-[#f3f3ef] px-5 text-[14px] font-medium text-[#0b0b0a] transition-colors hover:bg-white"
             >
-              {upworkUrl ? "Hire me on Upwork" : "Get in touch"}
-              <ArrowIcon dir={upworkUrl ? "up-right" : "right"} className="size-4" />
-            </a>
+              Work with me
+              <ArrowIcon className="size-4" />
+            </Link>
             <a
               href={`mailto:${profile.email}`}
               className="inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-[14px] text-ink transition-colors hover:border-white/45"
@@ -79,13 +81,14 @@ export function ClassicPortfolio() {
           n="01"
           title={
             <>
-              How I help your store <span className="not-italic">make money</span>
+              How I help <span className="not-italic">agencies and brands</span>
             </>
           }
           wide
           aside={<p className="max-w-[30rem] text-pretty text-[15px] leading-relaxed text-ink/80">{profile.audience}</p>}
         >
           <Services />
+          <OffersShort />
         </Section>
 
         <Section

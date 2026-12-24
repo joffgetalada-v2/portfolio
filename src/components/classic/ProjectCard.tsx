@@ -1,5 +1,7 @@
+import { caseStudies } from "@/content/case-studies";
 import { projectAnchor, type Project } from "@/content/projects";
 import { ArrowIcon } from "@/components/ui/icons";
+import { CaseStudyBody } from "./CaseStudyBody";
 import { ArtisanTile } from "./tiles/ArtisanTile";
 import { ShotTile } from "./tiles/ShotTile";
 import type { TileInfo } from "./tiles/TileShell";
@@ -12,6 +14,8 @@ export function ProjectCard({ project, n }: { project: Project; n: number }) {
   // The article id is the target of the "Proof" links in the services section.
   const anchor = projectAnchor(project.id);
   const titleId = `${anchor}-title`;
+  // The top projects use the longer case-study template.
+  const study = caseStudies[project.id];
   const meta = [
     { term: "Client", value: project.client },
     { term: "Platform", value: project.platform },
@@ -44,7 +48,8 @@ export function ProjectCard({ project, n }: { project: Project; n: number }) {
         ))}
       </dl>
 
-      {project.scope && <p className="mt-5 text-[15px] leading-relaxed text-ink/80">{project.scope}</p>}
+      {study && <CaseStudyBody study={study} />}
+      {!study && project.scope && <p className="mt-5 text-[15px] leading-relaxed text-ink/80">{project.scope}</p>}
 
       {tags.length > 0 && (
         <ul aria-label="Type of work" className="mt-5 flex flex-wrap gap-2">
@@ -66,14 +71,14 @@ export function ProjectCard({ project, n }: { project: Project; n: number }) {
         </ul>
       )}
 
-      {project.value && (
+      {!study && project.value && (
         <div className="mt-6 border-l border-white/20 pl-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Why it matters</p>
           <p className="mt-1.5 text-[15px] leading-relaxed text-ink/80">{project.value}</p>
         </div>
       )}
 
-      {project.result && (
+      {!study && project.result && (
         <div className={`${project.value ? "mt-4" : "mt-6"} border-l border-accent pl-4`}>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Result</p>
           <p className="mt-1.5 font-serif text-[1.2rem] leading-snug text-ink">{project.result}</p>

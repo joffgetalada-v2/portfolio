@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { caseStudies } from "@/content/case-studies";
 import { workById, works, type WorkId } from "@/content/profile";
 import { usePortfolio } from "@/lib/store";
 import { ArrowIcon, CloseIcon } from "./icons";
@@ -43,6 +44,10 @@ export function WorkDialog() {
       bodyRef.current?.querySelector<HTMLElement>("header button")?.focus({ preventScroll: true });
     }
   }, [work.id]);
+
+  // The top projects share their text with the classic page.
+  const study = caseStudies[work.id];
+  const result = study ? study.result : work.result;
 
   const { bg, ink, accent } = work.palette;
   const band = { backgroundColor: bg, color: ink } as CSSProperties;
@@ -153,12 +158,12 @@ export function WorkDialog() {
           <div className="min-w-0">
             <p className="font-serif text-[clamp(1.35rem,2.6vw,1.7rem)] leading-[1.25] tracking-[-0.005em] text-ink">{work.summary}</p>
 
-            <h3 className={LABEL}>The goal</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink/90">{work.goal}</p>
+            <h3 className={LABEL}>{study ? "The problem" : "The goal"}</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink/90">{study?.problem ?? work.goal}</p>
 
             <h3 className={LABEL}>{work.period?.endsWith("Present") ? "What I do" : "What I did"}</h3>
             <ol className="mt-3 divide-y divide-line border-y border-line">
-              {work.highlights.map((h, n) => (
+              {(study?.did ?? work.highlights).map((h, n) => (
                 <li key={h} className="flex gap-4 py-3.5 text-[14.5px] leading-relaxed text-ink/90">
                   <span aria-hidden="true" className="pt-[0.2em] font-mono text-[11px] tabular-nums text-accent">
                     {pad(n + 1)}
@@ -171,10 +176,10 @@ export function WorkDialog() {
             <h3 className={LABEL}>Why it matters</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink/90">{work.value}</p>
 
-            {work.result && (
+            {result && (
               <>
                 <h3 className={LABEL}>Result</h3>
-                <p className="mt-3 border-l border-accent pl-4 font-serif text-[1.2rem] leading-snug text-ink">{work.result}</p>
+                <p className="mt-3 border-l border-accent pl-4 font-serif text-[1.2rem] leading-snug text-ink">{result}</p>
               </>
             )}
 

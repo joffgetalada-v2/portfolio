@@ -29,7 +29,7 @@ export function SiteGallery({ id, title, note, sites }: { id: string; title: str
 function SiteCard({ site }: { site: Site }) {
   const titleId = `site-${site.id}-title`;
   const meta = [site.platform, site.place].filter(Boolean).join(" · ");
-  const badge = site.concept ? "Concept" : site.demo ? "Demo" : null;
+  const badge = site.concept ? "Concept redesign" : site.demo ? "Demo project" : null;
   return (
     // .wt: hovering or focusing anywhere on the card scrolls the preview (globals.css).
     <article aria-labelledby={titleId} className="wt group/site relative flex w-full min-w-0 flex-col">
