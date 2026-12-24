@@ -1,5 +1,9 @@
 // All site copy. Keep it in line with the CV.
 
+// Off switches. While one is false, its value stays out of the published site, scripts included.
+const showPhone: boolean = false;
+const showUpwork: boolean = false;
+
 export const profile = {
   name: "Joffrey Anthony Getalada",
   shortName: "Joffrey Anthony Getalada",
@@ -14,17 +18,14 @@ export const profile = {
   timezone: "GMT+8",
   availability: "Remote · overlap with AU/NZ, UK/EU & US hours",
   email: "joffgetalada@gmail.com",
-  // Hidden unless showPhone is true.
-  phone: "+63 917 174 4467",
-  showPhone: false,
-  // Upwork link stays here but is hidden unless showUpwork is true.
-  showUpwork: false,
+  phone: showPhone ? "+63 917 174 4467" : "",
+  showPhone,
   // The A to Z store list (shopify-stores.json) under the store wall. Off: it needs each client's OK first.
   showStoreList: false,
   links: {
     linkedin: "https://linkedin.com/in/joffreygetalada",
     github: "https://github.com/joffgetalada-v2",
-    upwork: "https://www.upwork.com/freelancers/joffreyanthonyg",
+    upwork: showUpwork ? "https://www.upwork.com/freelancers/joffreyanthonyg" : "",
   },
   summary:
     "Senior Shopify Plus developer with 12+ years in e-commerce for brands in the US, Europe, Australia, New Zealand and Singapore. Delivered 100+ Shopify and Shopify Plus stores and spent 6+ years in-house on the Timex and Guess Watches storefronts. Focused on work that affects sales: product pages, navigation, page speed, campaign pages, migrations and root-cause fixes.",
@@ -234,7 +235,7 @@ export const profile = {
 
 // Upwork link only when shown and a real URL is set.
 export const upworkUrl =
-  profile.showUpwork && /^https?:\/\//.test(profile.links.upwork) ? profile.links.upwork : null;
+  /^https?:\/\//.test(profile.links.upwork) ? profile.links.upwork : null;
 
 export type WorkId =
   | "gameology"
