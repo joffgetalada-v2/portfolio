@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { LateFonts } from "@/components/LateFonts";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { TagManager } from "@/components/TagManager";
 import { VercelInsights } from "@/components/VercelInsights";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
@@ -34,9 +35,12 @@ const anton = Anton({
   preload: false,
 });
 
+// Google Tag Manager loads only when this is set (e.g. GTM-ABC1234).
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.match(/^GTM-[A-Z0-9]+$/)?.[0];
+
 const title = `${profile.name} | Senior Shopify Plus Developer`;
 const description =
-  "Senior Shopify Plus Developer for business owners: product pages, speed, campaign pages, and migrations. 100+ Shopify stores, 6+ years on Timex & Guess.";
+  "White-label Shopify Plus developer for agencies, and a hands-on fixer for brands. 100+ Shopify stores, 6+ years on Timex & Guess, 12+ years in e-commerce.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -50,6 +54,7 @@ export const metadata: Metadata = {
   creator: profile.name,
   keywords: [
     "Shopify Plus developer",
+    "White-label Shopify developer",
     "Salesforce Commerce Cloud developer",
     "Demandware developer",
     "React developer",
@@ -99,6 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         {children}
         <VercelInsights />
+        {GTM_ID && <TagManager id={GTM_ID} />}
       </body>
     </html>
   );
