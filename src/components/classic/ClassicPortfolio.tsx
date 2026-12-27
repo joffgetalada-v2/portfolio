@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { profile, upworkUrl } from "@/content/profile";
 import { site } from "@/content/site";
@@ -103,6 +104,64 @@ export function ClassicPortfolio() {
           aside={<p className="max-w-[26rem] text-[14px] leading-relaxed text-ink-muted">{profile.workIntro}</p>}
         >
           <WorkList />
+          <section id="shopify-products" aria-labelledby="shopify-products-title" className="mt-16 border-t border-line pt-12 md:mt-20 md:pt-16">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <Label>Independent product</Label>
+                <h3 id="shopify-products-title" className="mt-3 font-serif text-[clamp(2rem,4vw,3rem)] italic leading-tight tracking-[-0.015em] text-ink">
+                  Shopify products I&rsquo;ve built
+                </h3>
+              </div>
+              <p className="max-w-[22rem] text-[14px] leading-relaxed text-ink-muted">
+                Reusable tools for merchants and developers, built from the same Liquid development work I do for clients.
+              </p>
+            </div>
+            <article className="grid overflow-hidden rounded-xl border border-line bg-bg-raised md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+              <div className="flex min-w-0 items-center justify-center border-b border-line bg-paper p-4 md:border-b-0 md:border-r md:p-6">
+                <Image
+                  src="/works/shoppable-gallery-pro-portfolio.webp"
+                  alt="Shoppable Gallery Pro demo storefront showing a four-column product gallery with a new badge, sold-out badge, prices and product buttons."
+                  width={1152}
+                  height={806}
+                  sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"
+                  className="h-auto w-full rounded-sm shadow-sm"
+                />
+              </div>
+              <div className="flex min-w-0 flex-col justify-center p-6 sm:p-8">
+                <Label className="text-accent">Shopify theme section</Label>
+                <h4 className="mt-3 text-[clamp(1.5rem,2.5vw,2rem)] font-medium leading-tight tracking-[-0.025em] text-ink">Shoppable Gallery Pro</h4>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
+                  Create responsive product galleries and shoppable lookbooks with custom images, product links, optional pricing and badges. Built in Liquid and tested on Dawn and Horizon.
+                </p>
+                <p className="mt-4 font-mono text-[12px] tabular-nums text-ink">
+                  <span className="text-accent">US$9</span> · One-time, single-store license
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://payhip.com/b/tz3SP"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    View product
+                    <ArrowIcon dir="up-right" className="size-4 text-accent" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <a
+                    href="https://payhip.com/ShoppableGalleryPro"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1 px-2 text-[14px] text-ink-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink"
+                  >
+                    Visit product store
+                    <ArrowIcon dir="up-right" className="size-3.5" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+                <p className="mt-4 text-[12px] leading-relaxed text-ink-muted">Standalone digital download, separate from my client services.</p>
+              </div>
+            </article>
+          </section>
         </Section>
 
         <Section id="about" n="03" title="About">
