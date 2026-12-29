@@ -113,7 +113,7 @@ export function ClassicPortfolio() {
                 </h3>
               </div>
               <p className="max-w-[22rem] text-[14px] leading-relaxed text-ink-muted">
-                Reusable tools for merchants and developers, built from the same Liquid development work I do for clients.
+                Independent tools for merchants and developers, from reusable Shopify sections to practical planning spreadsheets.
               </p>
             </div>
             <article className="grid overflow-hidden rounded-xl border border-line bg-bg-raised md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
@@ -161,6 +161,41 @@ export function ClassicPortfolio() {
                 <p className="mt-4 text-[12px] leading-relaxed text-ink-muted">Standalone digital download, separate from my client services.</p>
               </div>
             </article>
+            <article className="mt-4 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-line bg-bg-raised p-5 sm:p-6">
+              <div className="min-w-0 max-w-[42rem]">
+                <Label className="text-accent">Shopify planning workbook</Label>
+                <h4 className="mt-2 text-[20px] font-medium leading-tight tracking-[-0.02em] text-ink">Shopify Profit &amp; Break-even Calculator</h4>
+                <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
+                  Editable Excel workbook for estimating order contribution, acquisition costs and break-even ROAS using your own assumptions.
+                </p>
+              </div>
+              <a href="https://payhip.com/b/hvuEY" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent">
+                View calculator · US$7
+                <ArrowIcon dir="up-right" className="size-4 text-accent" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </article>
+            <aside id="digital-templates" aria-labelledby="digital-templates-title" className="mt-8 border-t border-line pt-6">
+              <h4 id="digital-templates-title" className="text-[16px] font-medium text-ink">Other digital templates</h4>
+              <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">Editable downloads for job applications and personal budgeting, separate from my Shopify services.</p>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {[
+                  { name: "ATS-Friendly Resume Template Bundle", price: "US$9", href: "https://payhip.com/b/gslX3" },
+                  { name: "Budget & Debt Tracker", price: "US$7", href: "https://payhip.com/b/hmE23" },
+                ].map((product) => (
+                  <li key={product.href}>
+                    <a href={product.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-md border border-line px-3 py-2 text-[13px] text-ink-muted transition-colors hover:border-accent hover:text-ink">
+                      <span>{product.name}</span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[12px] text-accent">
+                        {product.price}
+                        <ArrowIcon dir="up-right" className="size-3.5" />
+                      </span>
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </section>
         </Section>
 
